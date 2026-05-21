@@ -1,70 +1,61 @@
-# Getting Started with Create React App
+# Raptor Roofing — Website
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A high-converting marketing website for **Raptor Roofing** (xraptorroofing.com),
+built with React + React Router.
 
-## Available Scripts
+## Stack
+- React 19 (Create React App)
+- React Router 6 (multi-page client-side routing)
+- Plain CSS (`src/index.css`) — no UI framework, fully responsive
 
-In the project directory, you can run:
+## Pages
+| Route | Page |
+|---|---|
+| `/` | Home — hero + lead form, services, why-us, process, reviews, service area, blog preview |
+| `/residential` | Residential roofing (replacement, repairs, Raptor Shield) |
+| `/commercial` | Commercial roofing (replacement, repair, silicone coatings) |
+| `/services` | All services + specialties |
+| `/about` | Company story & values |
+| `/contact` | Contact info, lead form, map |
+| `/blog` | Blog listing with category filter |
+| `/blog/:slug` | Individual blog article |
 
-### `npm start`
+## Conversion features
+- Homepage hero **lead-capture form** ("Free Same-Day Estimate")
+- Reusable CTA section with form at the bottom of every page
+- Sticky mobile call/text/estimate bar
+- Click-to-call & click-to-text throughout
+- Trust badges, testimonials, simple 4-step process
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Run locally
+```bash
+npm install
+npm start          # dev server at http://localhost:3000
+npm run build      # production build into /build
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## ⚙️ Configure the lead form (important)
+The estimate form is in `src/components/EstimateForm.js` and is configured in
+`src/config.js`.
 
-### `npm test`
+1. Create a free form at <https://formspree.io>.
+2. Copy your endpoint (e.g. `https://formspree.io/f/abcdwxyz`).
+3. Paste it into `FORMSPREE_ENDPOINT` in `src/config.js`.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Until that's set, the form falls back to opening the visitor's email client
+addressed to `office@xraptorroofing.com`.
 
-### `npm run build`
+All business details (phone, email, address, hours, service area) also live in
+`src/config.js` — edit them in one place.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Editing content
+- **Services:** `src/data/services.js`
+- **Blog posts:** `src/data/blog.js` (add an object to the `POSTS` array)
+- **Images:** `public/assets/images/`
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## Deploying
+This is a single-page app, so the host must rewrite all routes to
+`index.html`:
+- **Netlify:** handled by `public/_redirects` (already included).
+- **Vercel:** add a rewrite of `/(.*)` → `/index.html`.
+- **Apache/Nginx:** add an equivalent SPA fallback rule.
